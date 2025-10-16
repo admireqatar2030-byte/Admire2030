@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نموذج تسجيل الشيفت اليومي</title>
+  <style>
+    body {
+      background: linear-gradient(to top right, #e8f5e9, #c8e6c9);
+      font-family: 'Tahoma';
+      text-align: center;
+      padding: 40px;
+    }
+    form {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      width: 400px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      color: #2e7d32;
+    }
+    input, select, button {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      background-color: #43a047;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>نموذج تسجيل الشيفت اليومي</h2>
+
+  <form id="shiftForm"
+        method="POST"
+        action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSc488MWZaqh01CYvUsJh9PG9At6sB2XfHJX_7Xjn9RVrOIIyg/formResponse"
+        target="hidden_iframe">
+
+    <input name="entry.350981488" type="text" placeholder="اسم المهندس" required>
+    <input name="entry.716428204" type="date" required>
+    
+    <select name="entry.1747050566" required>
+      <option value="" disabled selected>اختر الفترة</option>
+      <option value="صباح">صباح</option>
+      <option value="مساء">مساء</option>
+    </select>
+
+    <input name="entry.84358254"  type="number" min="0" placeholder="الوارد">
+    <input name="entry.572210735" type="number" min="0" placeholder="الصادر">
+    <input name="entry.457813375" type="number" min="0" placeholder="الإتلاف">
+
+    <button type="submit">إرسال ✅</button>
+  </form>
+
+  <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+  <script>
+    // تعبئة تاريخ اليوم تلقائيًا
+    const dateField = document.querySelector('input[type="date"]');
+    dateField.value = new Date().toISOString().slice(0,10);
+
+    // رسالة نجاح بعد الإرسال
+    document.getElementById('shiftForm').addEventListener('submit', e => {
+      setTimeout(() => {
+        alert('✅ تم إرسال البيانات بنجاح!');
+        e.target.reset();
+        dateField.value = new Date().toISOString().slice(0,10);
+      }, 500);
+    });
+  </script>
+
+</body>
+</html>
